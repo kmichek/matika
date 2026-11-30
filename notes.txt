@@ -6,6 +6,8 @@ npm run dev
 
 git init
 git add .
+git remote add origin https://github.com/kmichek/matika.git
+git branch -M main
+git push -u origin main
 
 firebase init hosting
-

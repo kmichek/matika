@@ -1,0 +1,6 @@
+{
+  "name": "BrightMath",
+  "description": "Interactive elementary school math practice app for learning decimal addition and custom arithmetic exercises with progress reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

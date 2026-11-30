@@ -1,3 +1,34 @@
+# 1. Install dependencies & verify locally
+npm install
+npm run build
+npm run dev
+
+# 2. Initialize local Git repo on main
+git init -b main
+git remote add origin https://github.com/kmichek/<REPO_NAME>.git
+
+# 3. Connect Firebase Hosting & generate GitHub Actions workflows
+# (Prompts: public dir = dist | SPA = Y | GitHub deploys = Y | build script = npm ci && npm run build | branch = main)
+firebase init hosting
+
+# 4. Commit everything (app + Firebase config + workflows + package-lock.json) and push to trigger deploy
+git add .
+git commit -m "Initial commit with Firebase Hosting and GitHub Actions"
+git push -u origin main
+
+---------
+
+Update:
+
+npm run build     # verify TypeScript + Vite compile cleanly
+git add .
+git commit -m "Add new math exercise"
+git push
+
+firebase deploy --only hosting
+
+---------
+
 npm install
 
 npm run build
@@ -11,3 +42,8 @@ git branch -M main
 git push -u origin main
 
 firebase init hosting
+
+git status
+git add .
+git commit -m "Add Firebase Hosting config and GitHub Actions workflows"
+git push

@@ -13,28 +13,42 @@ export const DEFAULT_DECIMAL_ADDITION_EXERCISE: Exercise = {
   createdAt: '2026-01-01T00:00:00.000Z',
 };
 
+export const DEFAULT_DECIMAL_SUBTRACTION_EXERCISE: Exercise = {
+  id: 'subtracting-decimals',
+  title: 'Subtracting Decimals',
+  description: 'Practice subtracting decimal numbers by lining up the decimal points and tenths.',
+  operation: 'subtract',
+  numberFormat: 'decimal_tenths',
+  isDefault: true,
+  createdAt: '2026-01-01T00:00:01.000Z',
+};
+
+const DEFAULT_EXERCISES: Exercise[] = [
+  DEFAULT_DECIMAL_ADDITION_EXERCISE,
+  DEFAULT_DECIMAL_SUBTRACTION_EXERCISE,
+];
+
 export function loadExercises(): Exercise[] {
   try {
     const raw = localStorage.getItem(EXERCISES_STORAGE_KEY);
     if (!raw) {
-      const initial = [DEFAULT_DECIMAL_ADDITION_EXERCISE];
-      localStorage.setItem(EXERCISES_STORAGE_KEY, JSON.stringify(initial));
-      return initial;
+      localStorage.setItem(EXERCISES_STORAGE_KEY, JSON.stringify(DEFAULT_EXERCISES));
+      return [...DEFAULT_EXERCISES];
     }
     const parsed = JSON.parse(raw) as Exercise[];
     if (!Array.isArray(parsed) || parsed.length === 0) {
-      return [DEFAULT_DECIMAL_ADDITION_EXERCISE];
+      return [...DEFAULT_EXERCISES];
     }
-    // Always keep Adding Decimals as the first exercise
-    const hasDefault = parsed.some((ex) => ex.id === DEFAULT_DECIMAL_ADDITION_EXERCISE.id);
-    if (!hasDefault) {
-      return [DEFAULT_DECIMAL_ADDITION_EXERCISE, ...parsed];
+    // Always keep Adding Decimals first and Subtracting Decimals second
+    const defaultIds = new Set(DEFAULT_EXERCISES.map((ex) => ex.id));
+    const customExercises = parsed.filter((ex) => !defaultIds.has(ex.id));
+    const merged = [...DEFAULT_EXERCISES, ...customExercises];
+    if (merged.length !== parsed.length) {
+      localStorage.setItem(EXERCISES_STORAGE_KEY, JSON.stringify(merged));
     }
-    const defaultEx = parsed.find((ex) => ex.id === DEFAULT_DECIMAL_ADDITION_EXERCISE.id)!;
-    const rest = parsed.filter((ex) => ex.id !== DEFAULT_DECIMAL_ADDITION_EXERCISE.id);
-    return [defaultEx, ...rest];
+    return merged;
   } catch {
-    return [DEFAULT_DECIMAL_ADDITION_EXERCISE];
+    return [...DEFAULT_EXERCISES];
   }
 }
 
